@@ -1,0 +1,23 @@
+name: Ping Render API Every 10 Minutes
+
+on:
+  schedule:
+    # 這裡使用 Cron 語法，每 10 分鐘執行一次
+    - cron: '*/10 * * * *'
+  # 允許你手動在 GitHub 網頁上點擊 "Run workflow" 進行測試
+  workflow_dispatch:
+
+jobs:
+  ping-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send GET Request to Render API
+        run: |
+          echo "正在呼叫 API..."
+          curl -f -s -S \
+            --retry 3 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            -X GET "https://latticework-sport-api.onrender.com/health"
+          echo -e "\nAPI 呼叫成功！"
